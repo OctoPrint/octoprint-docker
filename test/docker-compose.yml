@@ -3,7 +3,7 @@ services:
     build:
       context: ../
       args:
-        octoprint_ref: 2.0.1
+        octoprint_ref: 2.0.2
     image: octoprint/octoprint:test
     ports:
       - 53333:80
