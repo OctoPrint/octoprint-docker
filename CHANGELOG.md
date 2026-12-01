@@ -1,4 +1,5 @@
-## Unreleased
+## 4.0.0
+December 1, 2026
 
 The image moves to `ghcr.io/octoprint/octoprint`, Debian trixie and Python 3.13. Read
 [Upgrading to the Python 3.13 images](README.md#upgrading-to-the-python-313-images) before you switch: plugins
