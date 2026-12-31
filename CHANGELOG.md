@@ -1,3 +1,9 @@
+## Unreleased
+
+### Changes
+
+- The main image includes uStreamer as an alternative to mjpg-streamer. Set `ENABLE_USTREAMER=true` to use it.
+
 ## 4.0.0
 December 1, 2026
 
