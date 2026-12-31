@@ -1,0 +1,8 @@
+#!/usr/bin/with-contenv bash
+
+: "${ENABLE_USTREAMER:=false}"
+
+# disable ustreamer service if not enabled (s6 doesn't start a service with a "down" file)
+if ! $ENABLE_USTREAMER; then
+  touch /etc/services.d/ustreamer/down
+fi

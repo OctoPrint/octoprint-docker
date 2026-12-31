@@ -4,7 +4,7 @@ The `minimal` image variants of `ghcr.io/octoprint/octoprint` (tagged `minimal`,
 like a more traditional docker image. This means there is no process supervisor, and there is only one
 process (octoprint). It has the following differences from the main image:
 
-- it does not contain mjpg-streamer
+- it does not contain mjpg-streamer or uStreamer
 - octoprint can't be restarted from within the container
 - it runs as a non-root user (you can thus use docker user features)
 

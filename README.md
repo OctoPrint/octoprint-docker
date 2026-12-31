@@ -101,6 +101,9 @@ This is done by setting the environment variable `ENABLE_MJPG_STREAMER=true` in 
 > Otherwise the streamer will not start.
 
 
+To use [uStreamer](https://github.com/pikvm/ustreamer) instead of mjpg-streamer, set `ENABLE_USTREAMER=true` and leave `ENABLE_MJPG_STREAMER` off: both listen on port 8080.
+The stream and snapshot URLs stay the same.
+
 You'll also need to add `--device /dev/video0:/dev/video0` to your `docker run`, or ensure it's listed in the `devices` array in your `docker-compose.yml`.
 
 If you map a video device _other_ than `/dev/video0`, you will additionally need to set an environment variable for `CAMERA_DEV` to match the mapped device mapping.
@@ -129,12 +132,14 @@ Listed below are the options and their defaults. These are implicit in example [
 | `CAMERA_DEV`           | `/dev/video0`   | The camera device inside the container. (See [Camera Devices](#camera-devices) note below)                                                                                                                                                              |
 | `MJPG_STREAMER_INPUT`  | `-n -r 640x480` | params for mjpg-streamer                                                                                                                                                                                                                                |
 | `ENABLE_MJPG_STREAMER` | `false`         | enable or disable mjpg-streamer                                                                                                                                                                                                                         |
+| `USTREAMER_ARGS`       | `-m MJPEG -r 640x480` | params for uStreamer, see `ustreamer --help`                                                                                                                                                                                                            |
+| `ENABLE_USTREAMER`     | `false`         | enable or disable uStreamer                                                                                                                                                                                                                             |
 | `AUTOMIGRATE`          | `false`         | Will attempt to detect and migrate filesystems structures from previous versions of this image to be compatible with the latest release version. recommend you backup before trying this as this is a new feature that has been difficult to test fully |
 
 ##### Camera Devices
 
 You will still need to declare the `device` mapping in your docker-compose file or docker command, even if you explicitly declare the `CAMERA_DEV`.
-The value of `CAMERA_DEV` is used in starting the mjpg-streamer service, whereas the `devices` mapping is used by docker to make sure the container has access to the device.
+The value of `CAMERA_DEV` is used in starting the webcam service, whereas the `devices` mapping is used by docker to make sure the container has access to the device.
 
 For example, if you change the `CAMERA_DEV` to be `/dev/video1`, you would also need to map `/dev/video1:/dev/video1` in your container.
 
